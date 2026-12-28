@@ -6,13 +6,7 @@ const authenticate = require('../middleware/authenticate');
 const bandScope = require('../middleware/bandScope');
 const { requireBandAdmin } = require('../middleware/authorize');
 
-function generateSlug(name) {
-  return name.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-}
-
-function escapeRegex(str) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
+const { generateSlug, escapeRegex } = require('../utils/genreHelpers');
 
 // GET /genres — current band's genres (member read)
 router.get('/', authenticate, bandScope, async (req, res, next) => {

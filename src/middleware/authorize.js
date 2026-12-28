@@ -25,4 +25,14 @@ function requireBandAdmin(req, res, next) {
   });
 }
 
-module.exports = { requireSystemAdmin, requireBandAdmin };
+// For cross-band operations (e.g. copying songs between bands) where bandScope,
+// which resolves a single band from X-Band-Id, does not apply. Pure check on the
+// token claims: a system administrator administers every band; anyone else only
+// the bands where their `bands[]` entry has isAdmin === true.
+function administersBand(req, bandId) {
+  if (req.tokenClaims?.role === 'system_administrator') return true;
+  const bands = req.tokenClaims?.bands || [];
+  return bands.some((b) => b.id === String(bandId) && b.isAdmin === true);
+}
+
+module.exports = { requireSystemAdmin, requireBandAdmin, administersBand };
