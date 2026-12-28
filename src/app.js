@@ -10,6 +10,7 @@ const gigsRouter = require('./routes/gigs');
 const bandsRouter = require('./routes/bands');
 const invitesRouter = require('./routes/invites');
 const adminRouter = require('./routes/admin');
+const copySongsRouter = require('./routes/copySongs');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -45,6 +46,7 @@ app.use('/gigs', gigsRouter);
 app.use('/bands', bandsRouter);
 app.use('/invites', invitesRouter);
 app.use('/admin', adminRouter);
+app.use('/copy-songs', copySongsRouter);
 
 app.use(errorHandler);
 
